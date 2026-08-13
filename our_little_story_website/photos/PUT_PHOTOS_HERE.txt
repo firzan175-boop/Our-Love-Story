@@ -1,0 +1,2 @@
+Put your date photos in this folder, then edit the image field in index.html.
+Example: image: 'photos/date1.jpg'

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Story ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff8f7;color:#382b2d;font-family:"DM Sans",sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100svh;display:none;position:relative;padding:28px 20px}
+.screen.active{display:flex}
+.center{align-items:center;justify-content:center;text-align:center}
+.wrap{width:min(900px,100%);margin:auto}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:.98;margin:0}
+h1{font-size:clamp(4rem,13vw,8rem)}
+h2{font-size:clamp(3rem,8vw,5.5rem)}
+p{line-height:1.7}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:700;opacity:.65}
+.btn{border:0;border-radius:999px;padding:15px 25px;background:#382b2d;color:white;transition:.25s;box-shadow:0 10px 30px #382b2d20}
+.btn:hover{transform:translateY(-2px)}
+.btn.light{background:white;color:#382b2d;border:1px solid #ead8d6}
+.hero{overflow:hidden;background:radial-gradient(circle at 50% 20%,#ffe5e6,transparent 42%),#fff8f7}
+.heart{font-size:3rem;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(4deg)}}
+.sparkle{position:absolute;opacity:.35;font-size:1.4rem;animation:drift 6s linear infinite}
+@keyframes drift{0%{transform:translateY(20px) rotate(0)}100%{transform:translateY(-100vh) rotate(360deg)}}
+
+.memory{background:linear-gradient(145deg,#fff8f7,#fceff0)}
+.memory-inner{width:min(780px,100%);margin:auto}
+.memory-card{background:white;border-radius:28px;padding:12px;box-shadow:0 20px 70px #4b272b18}
+.photo{width:100%;aspect-ratio:4/3;border-radius:20px;object-fit:cover;background:#f1dddd;display:flex;align-items:center;justify-content:center;color:#80676a}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.memory-info{text-align:center;padding:28px 10px 12px}
+.memory-info h2{font-size:clamp(2.6rem,8vw,4.5rem)}
+.date{margin:12px 0 18px;opacity:.65;font-weight:600}
+.caption{max-width:590px;margin:0 auto 24px}
+.dots{display:flex;justify-content:center;gap:8px;margin:22px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:#dcc7c8}
+.dot.on{background:#382b2d;width:24px;border-radius:10px}
+
+.final{background:#211719;color:#fff7f5;overflow:hidden}
+.final .wrap{position:relative;z-index:2}
+.final p{color:#e8d8d7}
+.proposal{margin:30px auto;max-width:760px}
+.buttons{position:relative;height:130px;display:flex;align-items:center;justify-content:center;gap:25px}
+.yes{background:#fff;color:#382b2d;font-weight:700}
+.no{background:#5d4548;color:white;position:relative}
+.celebrate{display:none;min-height:100svh;align-items:center;justify-content:center;text-align:center;position:relative;background:radial-gradient(circle at 50% 40%,#ffe0e3,transparent 45%),#fff8f7;color:#382b2d}
+.celebrate.show{display:flex}
+.bunny{font-size:6rem;animation:bounce .8s ease-in-out infinite alternate}
+@keyframes bounce{to{transform:translateY(-12px)}}
+.confetti{position:fixed;top:-20px;z-index:20;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+
+.small{font-size:.85rem;opacity:.7}
+.music{position:fixed;right:16px;bottom:16px;z-index:10;border:1px solid #ead8d6;background:#fff;color:#382b2d;border-radius:999px;padding:10px 14px;display:none}
+@media(max-width:600px){.screen{padding:20px 14px}.memory-card{padding:8px}.memory-info{padding-top:24px}.buttons{height:150px}.btn{padding:14px 20px}}
+</style>
+</head>
+<body>
+
+<section id="intro" class="screen hero active center">
+  <span class="sparkle" style="left:10%;bottom:-5%;animation-delay:0s">✦</span>
+  <span class="sparkle" style="left:80%;bottom:-10%;animation-delay:2s">♡</span>
+  <span class="sparkle" style="left:55%;bottom:-8%;animation-delay:4s">✧</span>
+  <div class="wrap">
+    <div class="heart">♡</div>
+    <div class="eyebrow">A little something for you</div>
+    <h1>Our Little Story FZ</h1>
+    <p style="max-width:580px;margin:28px auto 30px">
+      Three months. So many memories. And somehow, I still feel like our story is only beginning Zazuu.
+    </p>
+    <button class="btn" onclick="startStory()">Start our story →</button>
+  </div>
+</section>
+
+<section id="memory" class="screen memory">
+  <div class="memory-inner">
+    <div class="eyebrow" style="text-align:center;margin-bottom:16px">Chapter <span id="chapter">01</span></div>
+    <div class="memory-card">
+      <div class="photo" id="photo">
+        <span>📸 Add your photo here</span>
+      </div>
+      <div class="memory-info">
+        <div class="eyebrow" id="label">The Beginning</div>
+        <h2 id="title">Our first memory</h2>
+        <div class="date" id="date">Your date • Your place</div>
+        <p class="caption" id="caption">Replace this with what you remember about this day. Tell her why this particular memory means something to you.</p>
+        <button class="btn" onclick="nextMemory()">Next memory →</button>
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <p class="small" style="text-align:center">Keep going… there is something waiting for you at the end. ❤️</p>
+  </div>
+</section>
+
+<section id="proposal" class="screen final center">
+  <div class="wrap proposal">
+    <div class="eyebrow">And now…</div>
+    <h2 style="margin-top:18px">I don't want our story to end here.</h2>
+    <p style="max-width:620px;margin:28px auto">
+      We've laughed, gone places, made memories, and somehow these three months have become some of my favourite chapters.
+      <br><br>
+      But I want so much more chapters with you.
+    </p>
+    <div style="font-size:1.4rem;margin-top:30px">🐰 ❤️</div>
+    <h3 style="font-size:clamp(2.5rem,7vw,4.5rem);margin-top:20px">Will you be my eternal partner?</h3>
+    <div class="buttons" id="buttons">
+      <button class="btn yes" onclick="sayYes()">YES ❤️</button>
+      <button class="btn no" id="noBtn">NO</button>
+    </div>
+    <p class="small">Choose wisely, Jollibee. 😌</p>
+  </div>
+</section>
+
+<section id="celebrate" class="celebrate">
+  <div class="wrap">
+    <div class="bunny">🐰</div>
+    <div class="eyebrow">Officially official</div>
+    <h2 style="margin-top:18px">YAYYYYY! ❤️</h2>
+    <p style="font-size:1.15rem;max-width:650px;margin:25px auto;line-height:1.9">
+      You've promised yourself to Firzan, your bunny. 🐰❤️
+      <br><br>
+      And I promise to keep choosing you, loving you, annoying you,
+      making memories with you, and building our story one chapter at a time.
+      <br><br>
+      <strong>Today. Tomorrow. Day after tomorrow. And every chapter after this.</strong>
+    </p>
+    <button class="btn" onclick="location.reload()">Replay our story ↻</button>
+  </div>
+</section>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">♪ Music</button>
+
+<script>
+/*
+  ============================
+  EDIT YOUR MEMORIES HERE
+  ============================
+  For each memory:
+  title: title of the date
+  date: date/location
+  caption: your personal message
+  image: path to your photo, e.g. "photos/date1.jpg"
+*/
+const memories = [
+  {
+    title: "The Beginning",
+    label: "Where it all started",
+    date: "22nd MAY • REGAL",
+    caption: "This was the beginning of something I didn't know would become so special to me.You, Me, Majic Corn & Paper Rose . ❤️",
+    image: "photos/The Beginning.jpg"
+  },
+  {
+    title: "Our First Date",
+    label: "Memory #2",
+    date: "25th MAY • BARISTA",
+    caption: "I remember how happy I was being there with you. Looking back, I wish I could relive this day again. Being able to hold your hand for as long as i wanted to made everything lighter.",
+    image: "photos/Our First Date.jpg"
+  },
+  {
+    title: "A Day With You",
+    label: "Memory #3",
+    date: "30th MAY • HAVELOCK CITY MALL",
+    caption: "Another ordinary day that became extraordinary simply because I was spending it with you. Being able to spend a day with you, meeting peaple you love made me love you even more.",
+    image: "photos/A Day With You.jpg"
+  },
+  {
+    title: "One Of My Favourites",
+    label: "Memory #4",
+    date: "4th JUNE • WSO2",
+    caption: "I could probably write a whole page about this day, but I'll just say this: I loved being there with you. I loved being clinged onto when the stormy weather came upon us.",
+    image: "photos/One Of My Favourites.jpg"
+  }
+];
+
+let current = 0;
+
+function startStory(){
+  document.getElementById("intro").classList.remove("active");
+  document.getElementById("memory").classList.add("active");
+  renderMemory();
+}
+
+function renderMemory(){
+  const m = memories[current];
+  document.getElementById("chapter").textContent = String(current+1).padStart(2,"0");
+  document.getElementById("label").textContent = m.label;
+  document.getElementById("title").textContent = m.title;
+  document.getElementById("date").textContent = m.date;
+  document.getElementById("caption").textContent = m.caption;
+
+  const photo = document.getElementById("photo");
+  if(m.image){
+    photo.innerHTML = `<img src="${m.image}" alt="${m.title}">`;
+  } else {
+    photo.innerHTML = `<span>📸 Add your photo here</span>`;
+  }
+
+  document.getElementById("dots").innerHTML = memories.map((_,i)=>
+    `<span class="dot ${i===current?'on':''}"></span>`
+  ).join("");
+}
+
+function nextMemory(){
+  if(current < memories.length-1){
+    current++;
+    renderMemory();
+    window.scrollTo({top:0,behavior:"smooth"});
+  } else {
+    document.getElementById("memory").classList.remove("active");
+    document.getElementById("proposal").classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+}
+
+/* The playful NO button */
+const noBtn = document.getElementById("noBtn");
+const noTexts = [
+  "NO",
+  "Are you sure? 🥺",
+  "Think again 😭",
+  "Nice try 😌",
+  "Nope! 🐰",
+  "You can't catch me!",
+  "Wrong button ❤️"
+];
+let noCount = 0;
+
+function moveNo(){
+  noCount++;
+  noBtn.textContent = noTexts[Math.min(noCount,noTexts.length-1)];
+  const area = document.getElementById("buttons").getBoundingClientRect();
+  const maxX = Math.max(100, area.width/2 - 80);
+  const maxY = 55;
+  const x = (Math.random()*2-1)*maxX;
+  const y = (Math.random()*2-1)*maxY;
+  noBtn.style.transform = `translate(${x}px,${y}px)`;
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", function(e){ e.preventDefault(); moveNo(); });
+noBtn.addEventListener("click", moveNo);
+
+function sayYes(){
+  document.getElementById("proposal").classList.remove("active");
+  document.getElementById("celebrate").classList.add("show");
+  launchConfetti();
+}
+
+function launchConfetti(){
+  const symbols = ["❤️","💕","💗","✨","♡","🌸","🐰"];
+  for(let i=0;i<90;i++){
+    const el=document.createElement("div");
+    el.className="confetti";
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(12+Math.random()*22)+"px";
+    el.style.animationDuration=(3+Math.random()*4)+"s";
+    el.style.animationDelay=(Math.random()*1.5)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8000);
+  }
+}
+
+let audioCtx, musicOn=false, timer;
+function toggleMusic(){
+  musicOn=!musicOn;
+  document.getElementById("musicBtn").textContent=musicOn?"♪ Music on":"♪ Music";
+  if(musicOn){
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    playTone();
+  } else clearTimeout(timer);
+}
+function playTone(){
+  if(!musicOn) return;
+  const notes=[261.63,329.63,392,329.63,293.66,349.23,440,392];
+  let i=0;
+  function note(){
+    if(!musicOn) return;
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.frequency.value=notes[i++%notes.length];
+    o.type="sine";
+    g.gain.setValueAtTime(.0001,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.04);
+    g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.55);
+    o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+.6);
+    timer=setTimeout(note,650);
+  }
+  note();
+}
+</script>
+</body>
+</html>
